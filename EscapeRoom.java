@@ -9,31 +9,31 @@ public class EscapeRoom
 {
     public static void main(String[] args)
     {
-        // Print the welcome message and rules
+        // Show the welcome message and basic rules
         System.out.println("Welcome to EscapeRoom!");
         System.out.println("Get to the other side of the room, avoiding walls and invisible traps.");
         System.out.println("Pick up all the prizes!\n");
 
-        // Create the game and draw the board
+        // Make the game object and set up the board
         GameGUI game = new GameGUI();
         game.createBoard();
 
-        // One step equals 60 pixels
+        // How many pixels one step moves
         int m = 60;
 
-        // Start score at 0 and keep the game running while play is true
+        // Track the player's score and whether the game is still running
         int score = 0;
         boolean play = true;
 
-        // Loop until the player quits or ends the game
+        // Keep asking for commands until the player quits or ends the game
         while (play)
         {
             System.out.print("\nEnter command: ");
 
-            // Read the player's command
+            // Get what the player typed
             String input = UserInput.getLine();
 
-            // Show the list of commands
+            // Show all available commands
             if (input.equals("help") || input.equals("?"))
             {
                 System.out.println("\nAvailable Commands:");
@@ -50,8 +50,7 @@ public class EscapeRoom
                 System.out.println("end - End the game");
             }
 
-            // Basic movement: move 1 space (60 pixels) right, left, up, or down,
-            // add 1 point for the move, and add any points from moving
+            // Move one space right, left, up, or down
             else if (input.equals("right") || input.equals("r"))
             {
                 score++;
@@ -77,8 +76,7 @@ public class EscapeRoom
                 System.out.println("Current score: " + score);
             }
 
-            // Jumping: move 2 spaces (120 pixels) right, left, up, or down,
-            // add 1 point for the move, and add any points from moving
+            // Jump two spaces right, left, up, or down
             else if (input.equals("jump") || input.equals("jr")
                     || input.equals("jumpright"))
             {
@@ -105,15 +103,14 @@ public class EscapeRoom
                 System.out.println("Current score: " + score);
             }
 
-            // Pick up a prize and update the score
+            // Try to pick up a prize at the player's spot
             else if (input.equals("pickup") || input.equals("p"))
             {
                 score += game.pickupPrize();
                 System.out.println("Current score: " + score);
             }
 
-            // Traps: spring the trap if one is there and add points;
-            // if there is no trap, lose 5 points
+            // Check if there is a trap at the current spot and spring it
             else if (input.equals("trap") || input.equals("spring")
                     || input.equals("st"))
             {
@@ -125,6 +122,7 @@ public class EscapeRoom
                 }
                 else
                 {
+                    // Lose 5 points if there is no trap here
                     System.out.println("No trap here!");
                     score -= 5;
                     System.out.println("You lost 5 points.");
@@ -132,7 +130,7 @@ public class EscapeRoom
                 }
             }
 
-            // Replay: show score and steps, reset the board, and update the score
+            // Print stats, reset the board, and update the score
             else if (input.equals("replay"))
             {
                 System.out.println("\nGame Summary:");
@@ -145,23 +143,33 @@ public class EscapeRoom
                 System.out.println("Current score: " + score);
             }
 
-            // Stop the game loop
+            // Ask for confirmation before quitting the game
             else if (input.equals("quit") || input.equals("q")
                     || input.equals("end"))
             {
-                play = false;
+                System.out.print("Are you sure you want to quit? (yes/no): ");
+                String confirm = UserInput.getLine();
+                if (confirm.equals("yes") || confirm.equals("y"))
+                {
+                    play = false;
+                }
+                else
+                {
+                    System.out.println("Continuing game.");
+                }
             }
 
-            // Lose 5 points for an unknown command
+            // Subtract 5 points and remind the player how to view valid commands
             else
             {
                 System.out.println("Invalid command! You lose 5 points.");
                 score -= 5;
                 System.out.println("Current score: " + score);
+                System.out.println("Type 'help' or '?' to see available commands.");
             }
         }
 
-        // Add any final points when the game ends
+        // Add any end-of-game points
         score += game.endGame();
 
         // Print the final score and total steps
