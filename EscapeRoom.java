@@ -1,39 +1,39 @@
-
 /*
- * Problem 1.4.1: Escape Room
+- Problem 1.4.1: Escape Room
  *
- * This program allows a player to navigate an escape room,
- * collect prizes, spring traps, and reach the exit.
+- This program allows a player to navigate an escape room,
+- collect prizes, spring traps, and reach the exit.
  */
 
 public class EscapeRoom
 {
     public static void main(String[] args)
     {
-        // Welcome message
+        // Print the welcome message and rules
         System.out.println("Welcome to EscapeRoom!");
         System.out.println("Get to the other side of the room, avoiding walls and invisible traps.");
         System.out.println("Pick up all the prizes!\n");
 
-        // Create game and board
+        // Create the game and draw the board
         GameGUI game = new GameGUI();
         game.createBoard();
 
-        // Size of one movement space
+        // One step equals 60 pixels
         int m = 60;
 
+        // Start score at 0 and keep the game running while play is true
         int score = 0;
         boolean play = true;
 
-        // Main game loop
+        // Loop until the player quits or ends the game
         while (play)
         {
             System.out.print("\nEnter command: ");
 
-            // Read player input
+            // Read the player's command
             String input = UserInput.getLine();
 
-            // Help menu
+            // Show the list of commands
             if (input.equals("help") || input.equals("?"))
             {
                 System.out.println("\nAvailable Commands:");
@@ -50,7 +50,8 @@ public class EscapeRoom
                 System.out.println("end - End the game");
             }
 
-            // Basic movement
+            // Basic movement: move 1 space (60 pixels) right, left, up, or down,
+            // add 1 point for the move, and add any points from moving
             else if (input.equals("right") || input.equals("r"))
             {
                 score++;
@@ -76,7 +77,8 @@ public class EscapeRoom
                 System.out.println("Current score: " + score);
             }
 
-            // Jump movement
+            // Jumping: move 2 spaces (120 pixels) right, left, up, or down,
+            // add 1 point for the move, and add any points from moving
             else if (input.equals("jump") || input.equals("jr")
                     || input.equals("jumpright"))
             {
@@ -103,14 +105,15 @@ public class EscapeRoom
                 System.out.println("Current score: " + score);
             }
 
-            // Pick up a prize
+            // Pick up a prize and update the score
             else if (input.equals("pickup") || input.equals("p"))
             {
                 score += game.pickupPrize();
                 System.out.println("Current score: " + score);
             }
 
-            // Check for and spring a trap
+            // Traps: spring the trap if one is there and add points;
+            // if there is no trap, lose 5 points
             else if (input.equals("trap") || input.equals("spring")
                     || input.equals("st"))
             {
@@ -129,7 +132,7 @@ public class EscapeRoom
                 }
             }
 
-            // Replay the game
+            // Replay: show score and steps, reset the board, and update the score
             else if (input.equals("replay"))
             {
                 System.out.println("\nGame Summary:");
@@ -142,14 +145,14 @@ public class EscapeRoom
                 System.out.println("Current score: " + score);
             }
 
-            // Quit or end the game
+            // Stop the game loop
             else if (input.equals("quit") || input.equals("q")
                     || input.equals("end"))
             {
                 play = false;
             }
 
-            // Invalid command penalty
+            // Lose 5 points for an unknown command
             else
             {
                 System.out.println("Invalid command! You lose 5 points.");
@@ -158,10 +161,10 @@ public class EscapeRoom
             }
         }
 
-        // End the game and calculate final score
+        // Add any final points when the game ends
         score += game.endGame();
 
-        // Display final results
+        // Print the final score and total steps
         System.out.println("\n========== GAME OVER ==========");
         System.out.println("Final score: " + score);
         System.out.println("Total steps: " + game.getSteps());
